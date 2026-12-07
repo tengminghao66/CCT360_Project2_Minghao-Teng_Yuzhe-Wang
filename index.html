@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Campus Coffee Spot | Home</title>
+  <title>Campus Coffee Spot</title>
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/bootstrap.bundle.min.js"></script>
@@ -11,93 +12,93 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <nav class="navbar md:navbar-expand bg-1 border-bottom" aria-label="Main navigation">
-    <div class="container nav-container">
-      <a class="navbar-brand fw-bold" href="index.html">Campus Coffee Spot</a>
-      <button class="btn navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#siteDrawer" aria-controls="siteDrawer" aria-label="Open navigation menu">
-        <span class="navbar-toggler-icon" aria-hidden="true"></span>
-      </button>
-      <dialog class="drawer drawer-start" id="siteDrawer" aria-label="Site navigation">
-        <div class="drawer-header">
-          <strong>Menu</strong>
-          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
-        </div>
-        <div class="drawer-body">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="detail.html">Details</a></li>
-            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-      </dialog>
-      <div class="nav-actions">
-        <button type="button" class="btn-outline theme-primary" id="themeToggle" aria-pressed="false">Dark mode</button>
-        <span class="saved-badge" role="status" aria-live="polite">Saved: <strong id="savedCount">0</strong></span>
-      </div>
-    </div>
-  </nav>
-  <main class="container my-5">
-    <header class="text-center mb-4">
-      <h1 class="fw-bold">Welcome to Campus Coffee Spot</h1>
-      <p>A student-run cafe concept with coffee, tea, and desserts.</p>
-    </header>
+  <header class="container my-4">
+    <nav class="d-flex justify-content-between align-items-center flex-wrap gap-2" aria-label="Main navigation">
+      <h1>Campus Coffee Spot</h1>
 
-    <section class="mb-4" aria-label="Cafe photo highlights">
-      <div id="coffeeCarousel" class="carousel border rounded-3 p-2" aria-label="Coffee shop photos">
+      <div class="d-flex align-items-center flex-wrap gap-2">
+        <a href="index.html" class="btn-subtle theme-secondary" aria-current="page">Home</a>
+        <a href="detail.html" class="btn-subtle theme-secondary">Details</a>
+        <a href="contact.html" class="btn-subtle theme-secondary">Contact</a>
+        <button type="button" id="themeToggle" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
+        <span>Saved: <strong id="savedCount">0</strong></span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="my-4">
+      <h2>Welcome to Our Cafe</h2>
+      <p>Enjoy coffee, tea, and desserts at Campus Coffee Spot.</p>
+
+      <div id="coffeeCarousel" class="carousel">
         <div class="carousel-inner">
           <div class="carousel-item active">
-            <img class="w-100 rounded-2" src="images/banner1.jpg" alt="Cozy coffee shop with sofas and large windows">
+            <img src="images/banner1.jpg" class="w-100" alt="Cozy coffee shop">
           </div>
           <div class="carousel-item">
-            <img class="w-100 rounded-2" src="images/banner2.jpg" alt="Coffee bar with espresso machine and stools">
+            <img src="images/banner2.jpg" class="w-100" alt="Coffee bar">
           </div>
           <div class="carousel-item">
-            <img class="w-100 rounded-2" src="images/banner3.jpg" alt="Coffee and small desserts beside a notebook">
+            <img src="images/banner3.jpg" class="w-100" alt="Coffee and desserts">
           </div>
         </div>
-        <div class="d-flex justify-content-between align-items-center mt-3 px-2">
-          <button type="button" class="btn-outline theme-primary" data-bs-target="#coffeeCarousel" data-bs-slide="prev">Previous</button>
-          <span class="fw-bold d-none md:d-block">Coffee &amp; Study Breaks</span>
-          <button type="button" class="btn-outline theme-primary" data-bs-target="#coffeeCarousel" data-bs-slide="next">Next</button>
+
+        <div class="d-flex justify-content-between my-3">
+          <button type="button" class="btn-subtle theme-secondary" data-bs-target="#coffeeCarousel" data-bs-slide="prev">Previous</button>
+          <button type="button" class="btn-subtle theme-secondary" data-bs-target="#coffeeCarousel" data-bs-slide="next">Next</button>
         </div>
       </div>
     </section>
 
-    <section class="cafe-info-grid mb-5" aria-label="Cafe highlights">
-      <div class="cafe-info-item"><strong>Drinks</strong><span>Coffee and matcha</span></div>
-      <div class="cafe-info-item"><strong>Desserts</strong><span>Cakes and sweet snacks</span></div>
-      <div class="cafe-info-item"><strong>For students</strong><span>A simple campus cafe concept</span></div>
+    <!-- Cafe Information -->
+    <section class="cafe-info-grid my-4" aria-label="Cafe information">
+      <div class="cafe-info-item">
+        <h3>Drinks</h3>
+        <p>Coffee and matcha drinks.</p>
+      </div>
+      <div class="cafe-info-item">
+        <h3>Desserts</h3>
+        <p>Cakes and sweet snacks.</p>
+      </div>
+      <div class="cafe-info-item">
+        <h3>For Students</h3>
+        <p>A place to enjoy a study break.</p>
+      </div>
     </section>
 
-    <section id="menu" aria-labelledby="menuHeading">
-      <h2 id="menuHeading" class="mb-3">Our Menu</h2>
-      <div class="row g-3 mb-3">
-        <div class="col-12 md:col-5">
-          <label for="searchBox">Search menu</label>
-          <input type="search" class="form-control" id="searchBox" placeholder="Search items by name">
-        </div>
-        <div class="col-12 md:col-7">
-          <p class="mb-2" id="filterLabel">Filter by category</p>
-          <div class="d-flex flex-wrap gap-2" id="filters" role="group" aria-labelledby="filterLabel">
-            <button type="button" class="btn-solid theme-primary filter-btn" data-category="All" aria-pressed="true">All</button>
-            <button type="button" class="btn-outline theme-primary filter-btn" data-category="Drinks" aria-pressed="false">Drinks</button>
-            <button type="button" class="btn-outline theme-primary filter-btn" data-category="Desserts" aria-pressed="false">Desserts</button>
-          </div>
-        </div>
+    <section class="my-5" aria-labelledby="menuHeading">
+      <h2 id="menuHeading">Our Menu</h2>
+
+      <div class="my-4">
+        <label for="searchBox" class="form-label">Search</label>
+        <input type="search" id="searchBox" class="form-control" placeholder="Search menu items">
       </div>
+
+      <div class="d-flex gap-2 mb-3 flex-wrap" id="filters" aria-label="Menu categories">
+        <button type="button" class="btn-solid theme-primary filter-btn is-active" data-category="All" aria-pressed="true">All</button>
+        <button type="button" class="btn-solid theme-primary filter-btn" data-category="Drinks" aria-pressed="false">Drinks</button>
+        <button type="button" class="btn-solid theme-primary filter-btn" data-category="Desserts" aria-pressed="false">Desserts</button>
+      </div>
+
       <p id="count" role="status" aria-live="polite">Showing 0 of 0 items</p>
-      <div id="menuGrid" class="row g-4" aria-label="Menu item cards"></div>
+
+      <div class="row g-4" id="menuGrid"></div>
     </section>
+
   </main>
-  <footer class="site-footer border-top mt-5">
-    <div class="container footer-flex">
-      <p class="mb-0">&copy; 2026 Campus Coffee Spot · Student project</p>
-      <nav aria-label="Footer navigation">
+
+  <footer class="container my-5">
+    <div class="footer-flex">
+      <p>© 2026 Campus Coffee Spot, by Minghao Teng and Yuzhe Wang</p>
+      <div class="d-flex gap-3">
         <a href="index.html">Home</a>
         <a href="detail.html">Details</a>
         <a href="contact.html">Contact</a>
-      </nav>
+      </div>
     </div>
   </footer>
+
 </body>
 </html>
