@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Item | Campus Coffee Spot</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <nav class="navbar md:navbar-expand bg-1 border-bottom" aria-label="Main navigation">
+    <div class="container nav-container">
+      <a class="navbar-brand fw-bold" href="index.html">Campus Coffee Spot</a>
+      <button class="btn navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#siteDrawer" aria-controls="siteDrawer" aria-label="Open navigation menu">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-start" id="siteDrawer" aria-label="Site navigation">
+        <div class="drawer-header">
+          <strong>Menu</strong>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="detail.html" aria-current="page">Details</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </dialog>
+      <div class="nav-actions">
+        <button type="button" class="btn-outline theme-primary" id="themeToggle" aria-pressed="false">Dark mode</button>
+        <span class="saved-badge" role="status" aria-live="polite">Saved: <strong id="savedCount">0</strong></span>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container my-4 d-flex justify-content-between align-items-center">
+    <h1 id="itemTitle">Menu item</h1>
+    <a href="index.html#menu" class="btn-subtle theme-secondary">Back to menu</a>
+  </header>
+
+  <main class="container">
+
+
+    <p id="itemLead" class="fs-5"></p>
+
+    <div class="row g-4 my-2">
+      <div class="col-12 md:col-8">
+        <section aria-labelledby="overviewHeading" class="mb-4">
+          <h2 id="overviewHeading" class="h4">Overview</h2>
+          <img id="itemImage" class="w-100 rounded-2 mb-3" alt="">
+          <p id="itemDetails"></p>
+          <p id="moreText" class="d-none">Ask at the counter about sizes, milk choices and ingredients. You can also send us a question on the contact page and we will reply.</p>
+          <button type="button" id="moreBtn" class="btn-subtle theme-secondary" aria-controls="moreText" aria-expanded="false">Read more</button>
+        </section>
+
+        <section aria-labelledby="faqHeading" class="mb-4">
+          <h2 id="faqHeading" class="h4">Questions about this item</h2>
+          <details class="accordion-item mb-2">
+            <summary class="accordion-header">How do I save this item?</summary>
+            <div class="accordion-body"><p>Go back to the menu and press Save on the card. The number in the top bar goes up.</p></div>
+          </details>
+          <details class="accordion-item mb-2">
+            <summary class="accordion-header">Can I ask about ingredients?</summary>
+            <div class="accordion-body"><p>Yes. Use the contact page and choose a topic, then write your question.</p></div>
+          </details>
+          <details class="accordion-item mb-2">
+            <summary class="accordion-header">When is the cafe open?</summary>
+            <div class="accordion-body"><p>Check the "Right now" box on this page:）</p></div>
+          </details>
+        </section>
+
+        <section aria-labelledby="pointsHeading">
+          <h2 id="pointsHeading" class="h4">Key points</h2>
+          <ul>
+            <li>A good pick for a study break</li>
+            <li>Pairs nicely with anything else on our menu</li>
+            <li>Questions about ingredients? Send us a note on the contact page</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="col-12 md:col-4" aria-labelledby="glanceHeading">
+        <h2 id="glanceHeading" class="h4">At a glance</h2>
+        <div class="facts-grid">
+          <div class="fact"><span class="fact-label">Category</span><span class="fact-value" id="factCategory"></span></div>
+          <div class="fact"><span class="fact-label">Price</span><span class="fact-value" id="factPrice"></span></div>
+          <div class="fact"><span class="fact-label">Serving</span><span class="fact-value" id="factServing"></span></div>
+          <div class="fact"><span class="fact-label">Right now</span><span class="fact-value" id="factStatus"></span></div>
+        </div>
+        <p class="mt-3"><a class="btn-solid theme-primary" href="contact.html">Ask a question</a></p>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer border-top mt-5">
+    <div class="container footer-flex">
+      <p class="mb-0">&copy; 2026 Campus Coffee Spot, by Minghao Teng & Yuzhe Wang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="detail.html">Details</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
