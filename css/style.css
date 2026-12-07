@@ -111,3 +111,84 @@
         justify-content: space-between;
     }
 }
+
+.card-meta{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.save-btn.is-saved{
+    background-color: var(--coffee);
+    color: var(--paper);
+}
+
+.facts-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space);
+}
+
+.fact{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--coffee);
+    padding: 12px;
+    border-radius: var(--radius);
+}
+
+.fact-label{
+    font-size: 0.85rem;
+}
+
+.fact-value{
+    font-weight: 700;
+}
+/* FAQ: make each question look clickable */
+.accordion-item{
+    border: 1px solid var(--coffee);
+    border-radius: var(--radius);
+    background-color: var(--cream);
+    color: var(--ink);
+    overflow: hidden;
+}
+
+.accordion-item summary{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space);
+    padding: 12px var(--space);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.accordion-item summary::-webkit-details-marker{
+    display: none;
+}
+
+.accordion-item summary::after{
+    content: "+";
+    font-size: 1.25rem;
+    color: var(--coffee);
+}
+
+.accordion-item[open] summary::after{
+    content: "\2212";
+}
+
+.accordion-item summary:hover{
+    background-color: #efe6da;
+}
+
+.accordion-item summary:focus-visible{
+    outline: 3px solid var(--coffee);
+    outline-offset: -3px;
+}
+
+.accordion-item .accordion-body{
+    padding: 0 var(--space);
+}
