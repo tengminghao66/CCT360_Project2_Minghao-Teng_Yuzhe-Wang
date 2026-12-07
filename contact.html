@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,12 +7,14 @@
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <nav class="navbar md:navbar-expand bg-1 border-bottom" aria-label="Main navigation">
-    <div class="container">
+    <div class="container nav-container">
       <a class="navbar-brand fw-bold" href="index.html">Campus Coffee Spot</a>
-      <button class="btn navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#siteDrawer" aria-controls="siteDrawer" aria-label="Open menu">
+      <button class="btn navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#siteDrawer" aria-controls="siteDrawer" aria-label="Open navigation menu">
         <span class="navbar-toggler-icon" aria-hidden="true"></span>
       </button>
       <dialog class="drawer drawer-start" id="siteDrawer" aria-label="Site navigation">
@@ -23,59 +25,70 @@
         <div class="drawer-body">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="index.html#menu">Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="detail.html">Details</a></li>
             <li class="nav-item"><a class="nav-link active" href="contact.html" aria-current="page">Contact</a></li>
           </ul>
         </div>
       </dialog>
+      <div class="nav-actions">
+        <button type="button" class="btn-outline theme-primary" id="themeToggle" aria-pressed="false">Dark mode</button>
+        <span class="saved-badge" role="status" aria-live="polite">Saved: <strong id="savedCount">0</strong></span>
+      </div>
     </div>
   </nav>
   <main class="container my-5">
     <header class="mb-4">
       <h1>Contact Campus Coffee Spot</h1>
-      <p>Have a question about our drinks or snacks? Let us know!</p>
+      <p>Have a question about our drinks or desserts? Send us a message.</p>
     </header>
-    <form action="#" method="get" aria-label="Contact form">
+    <form id="contactForm" novalidate>
       <div class="row g-4">
         <div class="col-12 md:col-6">
           <div class="form-field">
             <label for="firstName">First name</label>
             <input class="form-control" id="firstName" name="firstName" type="text" required>
+            <div class="invalid-feedback" id="firstNameFeedback"></div>
           </div>
         </div>
         <div class="col-12 md:col-6">
           <div class="form-field">
             <label for="lastName">Last name</label>
             <input class="form-control" id="lastName" name="lastName" type="text" required>
+            <div class="invalid-feedback" id="lastNameFeedback"></div>
           </div>
         </div>
         <div class="col-12 md:col-6">
           <div class="form-field">
             <label for="emailAddress">Email</label>
             <input class="form-control" id="emailAddress" name="email" type="email" placeholder="name@example.com" required>
+            <div class="invalid-feedback" id="emailAddressFeedback"></div>
           </div>
         </div>
         <div class="col-12 md:col-6">
           <div class="form-field">
-            <label for="orderType">What are you asking about?</label>
-            <select class="form-control" id="orderType" name="orderType" required>
+            <label for="topic">Topic</label>
+            <select class="form-control" id="topic" name="topic" required>
               <option value="">Choose a topic</option>
-              <option value="coffee">Coffee drinks</option>
-              <option value="tea">Tea drinks</option>
-              <option value="snacks">Snacks</option>
+              <option value="Drinks">Drinks</option>
+              <option value="Desserts">Desserts</option>
+              <option value="Other">Other</option>
             </select>
+            <div class="invalid-feedback" id="topicFeedback"></div>
           </div>
         </div>
         <div class="col-12">
           <div class="form-field">
             <label for="message">Message</label>
-            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+            <textarea class="form-control" id="message" name="message" rows="5" minlength="10" required></textarea>
+            <p class="mb-0" aria-live="polite"><span id="charCount">0</span> characters</p>
+            <div class="invalid-feedback" id="messageFeedback"></div>
           </div>
         </div>
         <div class="col-12">
           <div class="form-field">
             <input type="checkbox" class="check" id="consent" name="consent" required>
-            <label for="consent">I agree to receive the updated message in my email.</label>
+            <label for="consent">I agree to be contacted about my message.</label>
+            <div class="invalid-feedback" id="consentFeedback"></div>
           </div>
         </div>
         <div class="col-12">
@@ -83,10 +96,16 @@
         </div>
       </div>
     </form>
+    <p id="confirmBox" class="d-none mt-4" role="status" aria-live="polite"></p>
   </main>
-  <footer class="bg-1 border-top py-4 mt-5">
-    <div class="container text-center">
-      <p class="mb-0">&copy; 2026 Campus Coffee Spot & A Student Website</p>
+  <footer class="site-footer border-top mt-5">
+    <div class="container footer-flex">
+      <p class="mb-0">&copy; 2026 Campus Coffee Spot · Student project</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="detail.html">Details</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </div>
   </footer>
 </body>
