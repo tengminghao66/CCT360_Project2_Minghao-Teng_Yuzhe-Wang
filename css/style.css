@@ -1,13 +1,113 @@
-:root {
-  --bs-primary-base: #7a4631;
-  --bs-primary-bg: #7a4631;
-  --bs-primary-fg: #70402e;
-  --bs-primary-border: #7a4631;
-  --bs-primary-contrast: #ffffff;
-  --bs-primary-focus-ring: #a67863;
+:root{
+    --coffee: #7a4631;
+    --cream: #f7f3ed;
+    --paper: #ffffff;
+    --ink: #29221f;
+    --space: 16px;
+    --radius: 8px;
+
+    --bs-primary-base: var(--coffee);
+    --bs-primary-bg: var(--coffee);
+    --bs-primary-fg: #70402e;
+    --bs-primary-border: var(--coffee);
+    --bs-primary-contrast: var(--paper);
+    --bs-primary-focus-ring: #a67863;
 }
-.btn-solid.theme-primary {
-  --bs-btn-bg: #7a4631;
-  --bs-btn-color: #ffffff;
-  --bs-btn-border-color: #7a4631;
+
+.btn-solid.theme-primary{
+    --bs-btn-bg: var(--coffee);
+    --bs-btn-color: var(--paper);
+    --bs-btn-border-color: var(--coffee);
+}
+
+.nav-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-actions{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.saved-badge{
+    border: 1px solid var(--coffee);
+    padding: 6px 10px;
+    border-radius: var(--radius);
+}
+
+.cafe-info-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space);
+}
+
+.cafe-info-item{
+    background-color: var(--cream);
+    color: var(--ink);
+    border: 1px solid var(--coffee);
+    padding: 16px;
+    border-radius: var(--radius);
+}
+
+.cafe-info-item strong,
+.cafe-info-item span{
+    display: block;
+}
+
+.detail-info-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space);
+}
+
+.detail-info-grid div{
+    border: 1px solid var(--coffee);
+    padding: 16px;
+    border-radius: var(--radius);
+}
+
+.site-footer{
+    padding: 20px;
+}
+
+.footer-flex{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space);
+}
+
+.footer-flex nav{
+    display: flex;
+    flex-direction: row;
+    gap: var(--space);
+}
+
+@media(max-width:768px){
+    .cafe-info-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .footer-flex{
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-flex nav{
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-actions{
+        width: 100%;
+        justify-content: space-between;
+    }
 }
