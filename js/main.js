@@ -43,3 +43,21 @@ function cardHTML(item) {
 if (menuGrid) {
   menuGrid.innerHTML = menuItems.map(cardHTML).join("");
 }
+ 
+// saved button and count
+  const savedIds = [];
+// count and update the saved
+  menuGrid.addEventListener("click", event => {
+    const btn = event.target.closest(".save-btn");
+    if (!btn) return;
+    const id = Number(btn.dataset.id);
+    const isSaved = btn.classList.toggle("is-saved");
+    btn.textContent = isSaved ? "Saved" : "Save";
+    btn.setAttribute("aria-pressed", isSaved);
+    if (isSaved) {
+      savedIds.push(id);
+    } else {
+      savedIds.splice(savedIds.indexOf(id), 1);
+    }
+    savedCount.textContent = savedIds.length;
+  });
